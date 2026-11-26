@@ -147,3 +147,6 @@ h2{font:800 26px/1.1 "Baloo 2",sans-serif;margin:0}
 .voice-help summary{font-weight:800;cursor:pointer}
 .voice-help p{margin:8px 0 0}
 .voice-help .small{font-size:13px;color:#6b5a2a}
+.speed{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);border-radius:20px;padding:8px 12px;flex-wrap:wrap}
+.speed input{flex:1;min-width:120px;height:44px;accent-color:var(--grn)}
+.speed b{font:800 18px "Baloo 2",sans-serif;white-space:nowrap;width:100%;text-align:center}

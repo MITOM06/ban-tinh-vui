@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Abacus, fromRods, toRods, type RodValue } from './Abacus'
 import { Bolt, Confetti, Item, Mascot, Speaker, StarIcon, type Mood } from './art'
-import { clipCount, hasSpeech, hasViVoice, onVoices, setMuted, speak, tone, voicesLoaded } from './audio'
+import { clipCount, hasSpeech, hasViVoice, onVoices, setMuted, speak, speakSeq, tone, voicesLoaded } from './audio'
 import { FAST_MS, rnd, type ItemName } from './game'
 import { apply, formulaSay, formulaText, genExpr, type Expr, type Skill } from './soroban'
 import * as V from './voice'
@@ -10,9 +10,11 @@ import { celebrate } from './fx'
 
 // ---------- Lưu trên trình duyệt (localStorage) ----------
 interface Log { at: number; skills: Skill[]; mode: Mode; correct: number; total: number; secs: number }
-interface Save { stars: number; muted: boolean; skills: Skill[]; diff: 1 | 2 | 3; history: Log[] }
+interface Save { stars: number; muted: boolean; skills: Skill[]; diff: 1 | 2 | 3; speed: number; history: Log[] }
 const KEY = 'sorobe-v2'
-const DEF: Save = { stars: 0, muted: false, skills: [3], diff: 1, history: [] }
+// speed: số giây cho mỗi số trong Flash / Nghe tính / Tính trên bàn tính (thanh kéo ở màn chọn chế độ)
+const DEF: Save = { stars: 0, muted: false, skills: [3], diff: 1, speed: 2.5, history: [] }
+const SPEED_MIN = 0.5, SPEED_MAX = 6
 const load = (): Save => { try { return { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}') } } catch { return DEF } }
 const persist = (s: Save) => { try { localStorage.setItem(KEY, JSON.stringify(s)) } catch { /* ẩn danh / bị chặn */ } }
 
@@ -54,7 +56,7 @@ export default function App() {
   }
   const home = () => setScreen({ s: 'home' })
 
-  if (screen.s === 'play') return <Play mode={screen.mode} skills={save.skills} diff={save.diff} onExit={home} onDone={(a, b, c) => finish(screen.mode, a, b, c)} />
+  if (screen.s === 'play') return <Play mode={screen.mode} skills={save.skills} diff={save.diff} speed={save.speed} onExit={home} onDone={(a, b, c) => finish(screen.mode, a, b, c)} />
   if (screen.s === 'result') return <Result {...screen} total={save.stars} onAgain={() => setScreen({ s: 'play', mode: screen.mode })} onHome={home} />
   if (screen.s === 'parent') return <Parent history={save.history} onExit={home} />
   if (screen.s === 'modes') return <Modes save={save} setSave={setSave} onBack={home} onStart={m => setScreen({ s: 'play', mode: m })} />
@@ -178,6 +180,16 @@ function Modes({ save, setSave, onBack, onStart }: { save: Save; setSave: SetSav
           ))}
         </div>
       </div>
+      {list.some(m => m.id === 'flash' || m.id === 'listen' || m.id === 'calc') && (
+        <label className="speed">
+          <Turtle />
+          {/* Kéo sang phải = nhanh hơn (ít giây hơn cho mỗi số) */}
+          <input id="speed" type="range" min={-SPEED_MAX} max={-SPEED_MIN} step={0.25} value={-save.speed}
+            aria-label="Tốc độ mỗi số" onChange={e => setSave(v => ({ ...v, speed: -Number(e.target.value) }))} />
+          <Rabbit />
+          <b>{save.speed.toLocaleString('vi-VN', { maximumFractionDigits: 2 })} giây/số</b>
+        </label>
+      )}
       <nav className="mode-grid">
         {list.map(m => (
           <button key={m.id} className={'mode' + (focus === m.id ? ' focus' : '')} onClick={() => tap(m.id, V.MODE_SAY[m.id], () => { tone('good'); onStart(m.id) })}>
@@ -191,6 +203,9 @@ function Modes({ save, setSave, onBack, onStart }: { save: Save; setSave: SetSav
   )
 }
 
+const Turtle = () => <svg viewBox="0 0 40 28" width="40" height="28" aria-hidden><ellipse cx="18" cy="17" rx="13" ry="9" fill="#2f9e44" /><path d="M8 17h20M12 11l3 6 3-6 3 6 3-6" stroke="#1e6e30" strokeWidth="2" fill="none" /><circle cx="34" cy="17" r="5" fill="#69db7c" /><circle cx="35" cy="16" r="1.2" fill="#1f2d4a" /><rect x="8" y="23" width="5" height="4" rx="2" fill="#69db7c" /><rect x="22" y="23" width="5" height="4" rx="2" fill="#69db7c" /></svg>
+const Rabbit = () => <svg viewBox="0 0 40 28" width="40" height="28" aria-hidden><ellipse cx="17" cy="19" rx="12" ry="7" fill="#e9ecef" stroke="#adb5bd" /><circle cx="30" cy="15" r="6" fill="#e9ecef" stroke="#adb5bd" /><ellipse cx="29" cy="5" rx="2.2" ry="6" fill="#e9ecef" stroke="#adb5bd" /><ellipse cx="34" cy="6" rx="2.2" ry="6" fill="#e9ecef" stroke="#adb5bd" /><circle cx="32" cy="14" r="1.2" fill="#1f2d4a" /><circle cx="5" cy="18" r="3" fill="#fff" stroke="#adb5bd" /></svg>
+
 function ModePic({ id }: { id: Mode }) {
   const svg = (d: ReactNode) => <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden>{d}</svg>
   if (id === 'read') return svg(<><ellipse cx="32" cy="32" rx="27" ry="17" fill="#fff" stroke="#1f2d4a" strokeWidth="4" /><circle cx="32" cy="32" r="10" fill="#7c4dff" /><circle cx="35" cy="29" r="3" fill="#fff" /></>)
@@ -203,7 +218,7 @@ function ModePic({ id }: { id: Mode }) {
 
 // ---------- Màn luyện tập: 6 chế độ ----------
 interface Q { expr: Expr; target: number }
-const DIFF = { terms: [2, 3, 4], flashTerms: [2, 3, 5], flashMs: [3000, 2000, 1200], readMax: [9, 20, 99], readShowMs: [0, 0, 2500] }
+const DIFF = { terms: [2, 3, 4], flashTerms: [2, 3, 5], readMax: [9, 20, 99], readShowMs: [0, 0, 2500] }
 
 function makeQ(mode: Mode, skills: Skill[], diff: 1 | 2 | 3): Q {
   const i = diff - 1
@@ -226,7 +241,7 @@ const termText = (op: string, n: number) => (op === '+' ? '+' : '−') + n
 const termSay = (op: string, n: number) => [V.termLine(op, n)]
 const TRASH = <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></svg>
 
-function Play({ mode, skills, diff, onExit, onDone }: { mode: Mode; skills: Skill[]; diff: 1 | 2 | 3; onExit: () => void; onDone: (correct: number, bolts: number, secs: number) => void }) {
+function Play({ mode, skills, diff, speed, onExit, onDone }: { mode: Mode; skills: Skill[]; diff: 1 | 2 | 3; speed: number; onExit: () => void; onDone: (correct: number, bolts: number, secs: number) => void }) {
   const [round, setRound] = useState(0)
   const [q, setQ] = useState(() => makeQ(mode, skills, diff))
   const [choices, setChoices] = useState(() => choicesFor(q.target))
@@ -237,9 +252,12 @@ function Play({ mode, skills, diff, onExit, onDone }: { mode: Mode; skills: Skil
   const [hint, setHint] = useState<string | null>(null)
   const [rods, setRods] = useState<RodValue[]>(toRods(0, 2))
   const [step, setStep] = useState(0) // calc: số hạng đang làm; flash: số đang hiện
-  const [phase, setPhase] = useState<'show' | 'answer'>('answer')
+  const [phase, setPhase] = useState<'show' | 'answer'>(mode === 'flash' || mode === 'listen' ? 'show' : 'answer')
   const [peek, setPeek] = useState(true) // đọc hạt mức khó: bàn tính ẩn sau 2,5 giây
   const t0 = useRef(Date.now()), qStart = useRef(Date.now()), first = useRef(true)
+  const calcTimer = useRef<number>()
+  const [waitNext, setWaitNext] = useState(false) // calc: đang chờ hiện số hạng kế
+  useEffect(() => () => clearTimeout(calcTimer.current), [])
   const value = fromRods(rods)
   const ex = q.expr
 
@@ -248,7 +266,7 @@ function Play({ mode, skills, diff, onExit, onDone }: { mode: Mode; skills: Skil
     qStart.current = Date.now()
     const intro = first.current ? [V.MODE_SAY[mode]] : []
     first.current = false
-    setRods(toRods(0, 2)); setStep(0); setHint(null); setPeek(true); setPhase('answer')
+    setRods(toRods(0, 2)); setStep(0); setHint(null); setPeek(true); setPhase('answer'); setWaitNext(false); clearTimeout(calcTimer.current)
     const timers: number[] = []
     if (mode === 'read') {
       speak(...intro, V.ASK_READ)
@@ -256,16 +274,32 @@ function Play({ mode, skills, diff, onExit, onDone }: { mode: Mode; skills: Skil
     } else if (mode === 'set') speak(...intro, ...V.askSet(q.target))
     else if (mode === 'calc') speak(...intro, V.CALC_FIRST, V.saysNumber(ex.start))
     else if (mode === 'column') speak(...intro, V.ASK_SUM)
-    else if (mode === 'listen') speak(...intro, V.saysNumber(ex.start), ...ex.terms.flatMap(t => termSay(t.op, t.n)), V.ASK_SUM)
-    else if (mode === 'flash') {
-      // Hiện từng số rồi tắt; chỉ cho chọn đáp án sau số cuối
-      setPhase('show'); speak(...intro, V.READY)
-      const ms = DIFF.flashMs[diff - 1], lead = intro.length ? 5200 : 1600, all = ex.terms.length + 1
-      for (let i = 0; i < all; i++) timers.push(window.setTimeout(() => { setStep(i + 1); tone('tap') }, lead + i * ms))
-      timers.push(window.setTimeout(() => { setStep(0); setPhase('answer'); speak(V.ASK_SUM); qStart.current = Date.now() }, lead + all * ms))
+    else if (mode === 'listen') {
+      // Cô đọc giới thiệu bình thường, sau đó đọc từng số cách nhau đúng "speed" giây; đọc xong mới cho chọn
+      setPhase('show')
+      speakSeq(intro, { onEnd: () => readListen() })
+    } else if (mode === 'flash') {
+      // Đợi cô nói xong rồi mới hiện số; mỗi số hiện "speed" giây theo thanh kéo
+      setPhase('show')
+      speakSeq([...intro, V.READY], {
+        onEnd: () => {
+          const ms = speed * 1000, all = ex.terms.length + 1
+          for (let i = 0; i < all; i++) timers.push(window.setTimeout(() => { setStep(i + 1); tone('tap') }, 400 + i * ms))
+          timers.push(window.setTimeout(() => { setStep(0); setPhase('answer'); speak(V.ASK_SUM); qStart.current = Date.now() }, 400 + all * ms))
+        },
+      })
     }
     return () => timers.forEach(clearTimeout)
   }, [q])
+
+  // Nghe tính: nghỉ giữa các số = thanh kéo tốc độ (trừ đi ~1 giây là thời gian đọc một số)
+  const readListen = () => {
+    setPhase('show')
+    speakSeq([V.saysNumber(ex.start), ...ex.terms.flatMap(t => termSay(t.op, t.n))], {
+      gapMs: Math.max(150, speed * 1000 - 900),
+      onEnd: () => { setPhase('answer'); qStart.current = Date.now(); speak(V.ASK_SUM) },
+    })
+  }
 
   const next = (ok: 'star' | 'bolt' | 'try') => {
     const nm = [...marks, ok]
@@ -297,15 +331,17 @@ function Play({ mode, skills, diff, onExit, onDone }: { mode: Mode; skills: Skil
   }
   const onRods = (r: RodValue[]) => {
     tone('tap'); setRods(r)
-    if (mode !== 'calc' || solved) return
+    if (mode !== 'calc' || solved || waitNext) return
     // Tự kiểm từng bước: hạt khớp kết quả tạm thì sang số hạng kế
     let expect = ex.start
     for (let i = 0; i < step; i++) expect = apply(expect, ex.terms[i])
     if (fromRods(r) !== expect) return
     if (step >= ex.terms.length) return win()
-    const t = ex.terms[step]
-    setStep(step + 1); setHint(null)
-    setTimeout(() => speak(V.stepOk(), ...termSay(t.op, t.n)), 120)
+    const t = ex.terms[step], at = step + 1
+    // Khen ngay, rồi chờ đúng "speed" giây mới hiện + đọc số hạng kế tiếp
+    setHint(null); setWaitNext(true); speak(V.stepOk())
+    clearTimeout(calcTimer.current)
+    calcTimer.current = window.setTimeout(() => { setWaitNext(false); setStep(at); speak(...termSay(t.op, t.n)) }, speed * 1000)
   }
   const check = () => {
     if (solved) return
@@ -321,7 +357,7 @@ function Play({ mode, skills, diff, onExit, onDone }: { mode: Mode; skills: Skil
   const sayAgain = () => {
     if (mode === 'read') speak(V.ASK_READ)
     else if (mode === 'set') speak(...V.askSet(q.target))
-    else if (mode === 'listen') speak(V.saysNumber(ex.start), ...ex.terms.flatMap(t => termSay(t.op, t.n)), V.ASK_SUM)
+    else if (mode === 'listen') readListen()
     else if (mode === 'calc') { const t = ex.terms[step - 1]; speak(...(t ? termSay(t.op, t.n) : [V.CALC_FIRST, V.saysNumber(ex.start)])) }
     else speak(V.ASK_SUM)
   }
@@ -376,7 +412,7 @@ function Play({ mode, skills, diff, onExit, onDone }: { mode: Mode; skills: Skil
       )}
       {onAbacus && (
         <div className="row-actions">
-          <button className="clear" aria-label="Xóa bàn" onClick={() => { tone('tap'); setRods(toRods(0, 2)); if (mode === 'calc') setStep(0) }}>{TRASH}</button>
+          <button className="clear" aria-label="Xóa bàn" onClick={() => { tone('tap'); setRods(toRods(0, 2)); if (mode === 'calc') { setStep(0); setWaitNext(false); clearTimeout(calcTimer.current) } }}>{TRASH}</button>
           {mode === 'set' && <button className={'go' + (solved ? ' yes' : '')} onClick={check} aria-label="Xong">
             <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
           </button>}

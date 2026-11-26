@@ -71,27 +71,32 @@ function tts(text: string, done: () => void) {
   } catch { done() }
 }
 
-// Đọc lần lượt nhiều câu; gọi lại sẽ ngắt câu đang đọc
-export function speak(...lines: string[]) {
+// Đọc lần lượt nhiều câu; gọi lại sẽ ngắt câu đang đọc.
+// gapMs: nghỉ giữa các câu (dùng cho thanh kéo tốc độ); onEnd: gọi khi đọc xong (kể cả khi tắt tiếng / không có giọng)
+export function speakSeq(lines: string[], opts: { gapMs?: number; onEnd?: () => void } = {}) {
   stopAll()
-  const my = token
-  if (muted) return
+  const my = token, gap = opts.gapMs ?? 120
+  const finish = () => { if (my === token) opts.onEnd?.() }
+  if (muted) { setTimeout(finish, 0); return }
   const next = (i: number) => {
-    if (my !== token || i >= lines.length) return
+    if (my !== token) return
+    if (i >= lines.length) { finish(); return }
+    const after = () => setTimeout(() => next(i + 1), i + 1 < lines.length ? gap : 0)
     const buf = clipBuffer(lines[i])
-    if (!buf) { tts(lines[i], () => next(i + 1)); return }
+    if (!buf) { tts(lines[i], after); return }
     buf.then(b => {
       if (my !== token) return
       const c = audio(), s = c.createBufferSource()
       s.buffer = b
       s.connect(c.destination)
-      s.onended = () => { if (source === s) source = null; setTimeout(() => next(i + 1), 120) } // nghỉ ngắn giữa các câu
+      s.onended = () => { if (source === s) source = null; after() }
       source = s
       s.start()
-    }).catch(() => tts(lines[i], () => next(i + 1)))
+    }).catch(() => tts(lines[i], after))
   }
   next(0)
 }
+export const speak = (...lines: string[]) => speakSeq(lines)
 
 export function tone(kind: 'good' | 'bad' | 'tap' | 'win') {
   if (muted) return
