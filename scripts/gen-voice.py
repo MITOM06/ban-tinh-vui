@@ -1,6 +1,6 @@
 # Tạo audio cho mọi câu trong voice/phrases.json bằng VieNeu-TTS (chạy trên Mac, Apple Silicon).
 # Chạy trong thư mục VieNeu-TTS:  uv run --no-sync python /đường/dẫn/ban-tinh-vui/scripts/gen-voice.py /đường/dẫn/ban-tinh-vui
-# Kết quả: voice/clips/<id>.m4a (AAC mono 32 kbps, 24 kHz) + voice/manifest.json
+# Kết quả: voice/clips/<id>.aac (AAC ADTS mono 32 kbps, 24 kHz: không có vỏ m4a nên nhẹ hơn ~30%) + voice/manifest.json
 import json, os, subprocess, sys, tempfile, time
 from vieneu import Vieneu
 
@@ -13,7 +13,7 @@ tts = Vieneu()  # nạp model 1 lần (~1 phút), dùng lại cho mọi câu
 tmp = tempfile.mkdtemp()
 t0 = time.time()
 for i, p in enumerate(phrases):
-    out = os.path.join(clips, p['id'] + '.m4a')
+    out = os.path.join(clips, p['id'] + '.aac')
     if not os.path.exists(out):
         wav = os.path.join(tmp, p['id'] + '.wav')
         tts.save(tts.infer(p['text'], voice=VOICE), wav)
@@ -25,8 +25,8 @@ for i, p in enumerate(phrases):
                             'silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_threshold=-45dB:stop_duration=0.25',
                             trimmed], check=True)
             src = trimmed
-        subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac@24000', '-b', '32000', '-c', '1', src, out], check=True)
-    manifest[p['text']] = 'clips/' + p['id'] + '.m4a'
+        subprocess.run(['afconvert', '-f', 'adts', '-d', 'aac@24000', '-b', '32000', '-c', '1', src, out], check=True)
+    manifest[p['text']] = 'clips/' + p['id'] + '.aac'
     if i % 20 == 0:
         print(f"{i + 1}/{len(phrases)} {time.time() - t0:.0f}s  {p['text']}", flush=True)
 json.dump(manifest, open(os.path.join(ROOT, 'voice/manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
