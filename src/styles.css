@@ -1,0 +1,149 @@
+/* VOICE occasion: đồ chơi luyện soroban cho bé 5 tuổi, vui, rực rỡ, chạm to
+   IDEA bàn tính gỗ thật đặt dưới bầu trời xanh, thẻ kỹ năng như thẻ bài đồ chơi
+   PICTURE bàn tính soroban 2 cột cỡ lớn ở giữa màn luyện; trang chủ là lưới 9 thẻ kỹ năng
+   COLOUR trời xanh #6cc6ff (WebGPU vẽ trời động), thẻ trắng, gỗ #9a5b2e, hạt đỏ/vàng, cú tím
+   TYPE Baloo 2 (số, tiêu đề) + Nunito, nhúng sẵn để chạy offline
+   LAYOUT một màn hình dọc: thanh trên, sân khấu, linh vật hỏi, nút đáp án to dưới cùng */
+:root{color-scheme:light;--sky:#6cc6ff;--sky2:#c6ecff;--grass:#59c25b;--ink:#1f2d4a;--card:#fff;--soft:#eef7ff;--red:#ef3e36;--yel:#ffd23f;--grn:#2f9e44;--blu:#3b82f6;--pur:#7c4dff;--org:#ff8a1f;--wood:#9a5b2e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body,#root{height:100%}
+body{margin:0;background:linear-gradient(var(--sky),var(--sky2) 75%);color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-40px;height:110px;background:var(--grass);border-radius:50% 50% 0 0;z-index:-1}
+.gpu body::after{display:none}
+.fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--pur);outline-offset:3px}
+h1{font:800 clamp(28px,8vw,38px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0;color:#fff;text-shadow:0 3px 0 rgba(31,45,74,.25)}
+h2{font:800 26px/1.1 "Baloo 2",sans-serif;margin:0}
+.screen{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+.round{width:54px;height:54px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 0 rgba(31,45,74,.18);flex:none}
+.round:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(31,45,74,.18)}
+.round.ghost{visibility:hidden}
+.mascot-btn{background:none;padding:0;border-radius:50%;flex:none}
+
+/* Trang chủ: 9 thẻ kỹ năng */
+.hero{display:flex;align-items:center;gap:10px}
+.hero-t{flex:1}
+.total{display:inline-flex;align-items:center;gap:6px;margin-top:4px;background:rgba(255,255,255,.92);border-radius:99px;padding:2px 14px 2px 6px;font:800 22px "Baloo 2",sans-serif}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.skill{position:relative;background:var(--card);border-radius:22px;padding:8px 6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2px;min-height:112px;border:4px solid transparent;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 55%,#fff);transition:transform .1s}
+.skill:active{transform:translateY(3px)}
+.skill.focus{border-color:color-mix(in srgb,var(--c) 45%,#fff);animation:pop .35s}
+.skill.on{border-color:var(--c);box-shadow:0 5px 0 var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.skill-pic{flex:1;display:flex;align-items:center;gap:6px}
+.skill-pic b{font:800 34px/1 "Baloo 2",sans-serif;color:var(--c);white-space:nowrap}
+.skill-pic b.sm{font-size:27px}
+.skill-name{font:800 16px/1.1 "Baloo 2",sans-serif;color:var(--ink);text-align:center}
+.tick{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.bottom{display:flex;align-items:center;gap:12px;margin-top:auto}
+.shelf{flex:1;display:flex;justify-content:center;gap:6px;background:rgba(255,255,255,.75);border-radius:22px;padding:8px}
+.sticker{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#e9eef5;border:3px dashed #b9c5d6;font:800 20px "Baloo 2";color:#9aa8bb}
+.sticker.open{background:#fff7d1;border:3px solid var(--yel)}
+.parent{align-self:center;background:rgba(255,255,255,.55);border-radius:99px;padding:6px 14px;font-size:13px;color:#24452b}
+
+/* Chọn chế độ */
+.diff{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,.55);border-radius:99px;padding:5px}
+.diff button{height:44px;border-radius:99px;background:transparent;display:flex;align-items:center;justify-content:center;gap:1px}
+.diff button.on{background:var(--card);box-shadow:0 3px 0 rgba(31,45,74,.15)}
+.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mode{position:relative;background:var(--card);border-radius:26px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:150px;justify-content:center;border:4px solid transparent;box-shadow:0 6px 0 rgba(31,45,74,.14)}
+.mode span{font:800 19px/1.1 "Baloo 2",sans-serif;text-align:center}
+.mode.focus{border-color:var(--grn);box-shadow:0 6px 0 var(--grn);animation:pop .35s}
+.play-badge{position:absolute;top:-10px;right:-10px;width:38px;height:38px;border-radius:50%;background:var(--grn);display:grid;place-items:center;box-shadow:0 3px 0 #1e6e30}
+.svgnum{font:800 18px "Baloo 2",sans-serif;fill:var(--ink)}
+
+/* Màn luyện */
+.top{display:flex;align-items:center;gap:10px}
+.track{flex:1;display:flex;justify-content:center;flex-wrap:wrap;gap:2px;background:rgba(255,255,255,.8);border-radius:99px;padding:8px 6px}
+.slot{display:grid;place-items:center}
+.slot.cur{transform:scale(1.25)}
+.slot.done{animation:pop .4s}
+.timer{position:relative;height:12px;background:rgba(255,255,255,.6);border-radius:99px;margin:0 30px 0 4px}
+.timer i{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#ffb703,var(--yel));transform-origin:left;animation:drain linear forwards}
+.timer.paused i{animation-play-state:paused}
+.timer svg{position:absolute;right:-28px;top:-5px}
+@keyframes drain{to{transform:scaleX(0)}}
+.stage{background:var(--card);border-radius:28px;padding:16px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 0 rgba(31,45,74,.12)}
+.stage.bare{background:rgba(255,255,255,.35);box-shadow:none;padding:10px}
+.abacus-wrap{display:grid;place-items:center;width:100%;transition:opacity .3s}
+.abacus-wrap.hidden-ab{opacity:0}
+.abacus{width:100%;max-width:300px;max-height:44vh;filter:drop-shadow(0 6px 0 rgba(31,45,74,.18))}
+.p-read .abacus{max-width:240px}
+.bead{cursor:pointer;transition:transform .16s cubic-bezier(.3,1.4,.6,1)}
+.abacus.ro .bead{cursor:default}
+.rodlabel{font:800 30px "Baloo 2";fill:var(--ink)}
+.tape{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tape i{font:800 40px/1 "Baloo 2",sans-serif;font-style:normal;padding:6px 14px;border-radius:16px;background:var(--card);box-shadow:0 4px 0 rgba(31,45,74,.12);white-space:nowrap}
+.tape i.now{background:var(--yel);transform:scale(1.08)}
+.tape i.done{opacity:.45}
+.tape i.later{filter:blur(6px);opacity:.6}
+.column-sheet{font:800 clamp(48px,15vw,66px)/1.05 "Baloo 2",sans-serif;text-align:right;min-width:150px;background:repeating-linear-gradient(#fff 0 62px,#dbe9fb 62px 64px);padding:4px 18px;border-radius:12px}
+.column-sheet hr{border:0;border-top:5px solid var(--ink);margin:4px 0}
+.column-sheet .q{color:var(--pur)}
+.flash-card{width:100%;min-height:200px;display:grid;place-items:center;background:#1f2d4a;border-radius:22px}
+.flash-num{font:800 clamp(90px,30vw,140px)/1 "Baloo 2",sans-serif;color:#fff;animation:flash .35s}
+.flash-num.q{color:var(--yel);animation:pulse 1.6s infinite}
+@keyframes flash{from{transform:scale(.6);opacity:0}}
+.listen{display:grid;place-items:center;background:var(--pur);color:#fff;border-radius:50%;width:170px;height:170px;box-shadow:0 8px 0 #5a2fc2;animation:pulse 1.8s infinite}
+.listen svg{width:72px;height:72px}
+.ask{display:flex;align-items:center;gap:10px}
+.bubble{flex:1;background:var(--card);border-radius:22px;padding:10px 16px;font:800 28px/1.15 "Baloo 2",sans-serif;position:relative;text-align:center}
+.bubble::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:var(--card);border-left:0}
+.bubble.hint{background:#fff7d1;color:#8a4b00;font-size:24px}
+.lamp{background:#fff7d1}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:auto;transition:opacity .2s}
+.choices.wait{opacity:.35;pointer-events:none}
+.choice{height:100px;border-radius:28px;font:800 clamp(44px,14vw,60px)/1 "Baloo 2",sans-serif;color:#fff;background:var(--c);box-shadow:0 7px 0 color-mix(in srgb,var(--c) 70%,#000);transition:transform .08s}
+.choice:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.c0{--c:var(--red)}.c1{--c:var(--blu)}.c2{--c:var(--grn)}
+.choice.no{--c:#aab4c3;animation:shake .4s}
+.choice.yes{animation:pop .5s;outline:6px solid var(--yel)}
+.row-actions{display:flex;justify-content:center;gap:16px;margin-top:auto}
+.go{width:110px;height:84px;border-radius:28px;background:var(--grn);box-shadow:0 7px 0 #1e6e30;display:grid;place-items:center;flex:none}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 #1e6e30}
+.go.yes{animation:pop .5s}
+.clear{width:84px;height:84px;border-radius:28px;background:#8a94a6;box-shadow:0 7px 0 #5d6678;display:grid;place-items:center}
+.clear:active{transform:translateY(5px);box-shadow:0 2px 0 #5d6678}
+.pop{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;animation:burst 1.1s forwards}
+@keyframes burst{0%{transform:scale(.2);opacity:0}30%{transform:scale(1.15);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.4);opacity:0}}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.mascot{flex:none}
+.m-wow{animation:pop .5s}
+.m-think{animation:shake .5s}
+
+/* Kết quả */
+.result{align-items:center;justify-content:center;text-align:center}
+.big-stars{display:flex;align-items:flex-end;gap:6px}
+.big-stars span{animation:in .45s backwards}
+@keyframes in{from{transform:scale(0)}}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.facts span{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:99px;padding:6px 16px;font:800 22px "Baloo 2";white-space:nowrap}
+.gift{background:var(--card);border-radius:28px;padding:14px 26px;border:4px solid var(--yel);display:flex;flex-direction:column;align-items:center;animation:pop .8s .6s backwards}
+.gift b{font:800 24px "Baloo 2";color:var(--org)}
+.next{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.85);border-radius:99px;padding:4px 14px;font:800 18px "Baloo 2"}
+.actions{display:flex;gap:16px;margin-top:8px}
+.btn{width:96px;height:84px;border-radius:28px;display:grid;place-items:center}
+.btn.again{background:var(--org);box-shadow:0 7px 0 #c9650c}
+.btn.home{background:var(--blu);box-shadow:0 7px 0 #1f5fc9}
+.btn:active{transform:translateY(5px)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* Phụ huynh */
+.parent-screen{background:rgba(255,255,255,.92);min-height:100%}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.log li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px;font-size:15px}
+.log .score{font:800 18px "Baloo 2";white-space:nowrap}
+.empty,.note{color:#46536b;font-size:14px;text-align:center}
+
+@media(max-width:370px){.skill{min-height:100px}.skill-pic b{font-size:28px}.skill-pic b.sm{font-size:22px}.choice{height:88px}}
+@media(max-height:720px){.stage{min-height:170px}.choice{height:84px}.abacus{max-height:38vh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.timer i{animation:none}}
+.choices.wait .choice{color:transparent}
+.voice-help{background:#fff7d1;border:3px solid var(--yel);border-radius:18px;padding:10px 14px;font-size:15px}
+.voice-help summary{font-weight:800;cursor:pointer}
+.voice-help p{margin:8px 0 0}
+.voice-help .small{font-size:13px;color:#6b5a2a}

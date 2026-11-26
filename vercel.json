@@ -1,0 +1,6 @@
+{
+  "buildCommand": "npm run build:pwa",
+  "outputDirectory": "dist-pwa",
+  "installCommand": "npm ci",
+  "headers": [{ "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
+}
