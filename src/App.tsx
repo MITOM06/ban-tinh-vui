@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Abacus, fromRods, toRods, type RodValue } from './Abacus'
 import { Bolt, Confetti, Item, Mascot, Speaker, StarIcon, type Mood } from './art'
-import { hasSpeech, hasViVoice, onVoices, setMuted, speak, tone, voicesLoaded } from './audio'
+import { clipCount, hasSpeech, hasViVoice, onVoices, setMuted, speak, tone, voicesLoaded } from './audio'
 import { FAST_MS, rnd, type ItemName } from './game'
 import { apply, formulaSay, formulaText, genExpr, type Expr, type Skill } from './soroban'
 import * as V from './voice'
@@ -126,7 +126,7 @@ function VoiceHelp() {
   const [, force] = useState(0)
   const [waited, setWaited] = useState(false)
   useEffect(() => { const off = onVoices(() => force(x => x + 1)); const t = setTimeout(() => setWaited(true), 1500); return () => { off(); clearTimeout(t) } }, [])
-  if (!hasSpeech() || hasViVoice() || (!voicesLoaded() && !waited)) return null
+  if (clipCount() > 0 || !hasSpeech() || hasViVoice() || (!voicesLoaded() && !waited)) return null
   const ua = navigator.userAgent
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
   const mac = !ios && /Macintosh/.test(ua), android = /Android/.test(ua), win = /Windows/.test(ua)
@@ -223,7 +223,7 @@ function choicesFor(ans: number) {
   return [...c].sort(() => Math.random() - 0.5)
 }
 const termText = (op: string, n: number) => (op === '+' ? '+' : '−') + n
-const termSay = (op: string, n: number) => [op === '+' ? V.PLUS : V.MINUS, V.saysNumber(n)]
+const termSay = (op: string, n: number) => [V.termLine(op, n)]
 const TRASH = <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></svg>
 
 function Play({ mode, skills, diff, onExit, onDone }: { mode: Mode; skills: Skill[]; diff: 1 | 2 | 3; onExit: () => void; onDone: (correct: number, bolts: number, secs: number) => void }) {

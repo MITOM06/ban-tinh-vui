@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "node scripts/embed-voice.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "build:pwa": "npm run build && node scripts/to-pwa.mjs"
+    "build:pwa": "npm run build && node scripts/to-pwa.mjs",
+    "phrases": "node scripts/export-phrases.mjs"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^5.1.0",

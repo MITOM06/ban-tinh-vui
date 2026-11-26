@@ -2,3 +2,4 @@ node_modules
 dist
 dist-pwa
 *.tar.gz
+src/clips.gen.ts

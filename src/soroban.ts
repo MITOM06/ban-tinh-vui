@@ -116,3 +116,13 @@ export function formulaSay(f: NonNullable<StepInfo['focus']>): string {
       : `Mẹo kết hợp: trừ ${w(n)} là bớt một ở cột chục, rồi thêm ${w(k)} bằng bạn nhỏ.`
   }
 }
+
+// Mọi câu mẹo có thể xuất hiện (để thu âm sẵn)
+export function allFormulaSays(): string[] {
+  const out = new Set<string>()
+  for (let d = 0; d <= 9; d++) for (let n = 1; n <= 9; n++) for (const op of ['+', '-'] as Op[]) {
+    const r = op === '+' ? colAdd(d, n) : colSub(d, n)
+    if (r.kind) out.add(formulaSay({ kind: r.kind, n, op, tens: false }))
+  }
+  return [...out]
+}

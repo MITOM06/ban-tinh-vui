@@ -1,9 +1,43 @@
-// Giọng đọc tiếng Việt có sẵn trên máy (Web Speech API) + tiếng "ting" bằng WebAudio
-let muted = false
-export const setMuted = (m: boolean) => { muted = m; if (m) { token++; try { speechSynthesis.cancel() } catch { /* bỏ qua */ } } }
-export const isMuted = () => muted
+// Giọng đọc: ưu tiên audio thu sẵn (giọng nữ miền Nam Mỹ Duyên, VieNeu-TTS) nhúng trong file,
+// thiếu câu nào thì dùng giọng tiếng Việt có sẵn trên máy (Web Speech API). Tiếng "ting" bằng WebAudio.
+import { CLIPS } from './clips.gen'
 
-// Danh sách giọng tải bất đồng bộ (Chrome/Android): lưu lại và báo cho UI khi có thay đổi
+let muted = false
+let token = 0
+export const setMuted = (m: boolean) => { muted = m; if (m) stopAll() }
+export const isMuted = () => muted
+export const clipCount = () => Object.keys(CLIPS).length
+
+// ---------- WebAudio: dùng chung cho clip và tiếng ting ----------
+let ctx: AudioContext | null = null
+const audio = () => (ctx ??= new AudioContext())
+// iOS chỉ cho phát âm thanh sau khi người dùng chạm: mở khóa AudioContext ở lần chạm đầu
+const unlock = () => { try { const c = audio(); if (c.state !== 'running') c.resume() } catch { /* bỏ qua */ } }
+addEventListener('pointerdown', unlock, { capture: true })
+
+const buffers = new Map<string, Promise<AudioBuffer>>()
+function clipBuffer(text: string): Promise<AudioBuffer> | null {
+  const b64 = CLIPS[text]
+  if (!b64) return null
+  let p = buffers.get(text)
+  if (!p) {
+    // Giải mã khi cần lần đầu rồi giữ lại, không giải mã cả 400 câu lúc mở app
+    const bin = atob(b64), bytes = new Uint8Array(bin.length)
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+    p = audio().decodeAudioData(bytes.buffer)
+    buffers.set(text, p)
+  }
+  return p
+}
+let source: AudioBufferSourceNode | null = null
+function stopAll() {
+  token++
+  try { source?.stop() } catch { /* đã dừng */ }
+  source = null
+  try { speechSynthesis.cancel() } catch { /* bỏ qua */ }
+}
+
+// ---------- Giọng có sẵn trên máy (dự phòng) ----------
 let voices: SpeechSynthesisVoice[] = []
 const listeners = new Set<() => void>()
 function refreshVoices() {
@@ -17,54 +51,62 @@ export const onVoices = (f: () => void) => { listeners.add(f); return () => { li
 const isVi = (v: SpeechSynthesisVoice) => /^vi([-_]|$)/i.test(v.lang) || /vietnam|tiếng việt/i.test(v.name)
 function viVoice(): SpeechSynthesisVoice | undefined {
   const vs = voices.filter(isVi)
-  return vs.find(v => /linh|hoaimy|hoài my|an\b|female|nữ/i.test(v.name)) ?? vs.find(v => v.localService) ?? vs[0]
+  return vs.find(v => /linh|hoaimy|hoài my|female|nữ/i.test(v.name)) ?? vs.find(v => v.localService) ?? vs[0]
 }
 export const hasSpeech = () => typeof speechSynthesis !== 'undefined'
 export const hasViVoice = () => !!viVoice()
 export const voicesLoaded = () => voices.length > 0
 
-let token = 0
-// Đọc lần lượt nhiều câu; gọi lại sẽ ngắt câu đang đọc
-export function speak(...lines: string[]) {
-  const my = ++token
-  try { speechSynthesis.cancel() } catch { /* bỏ qua */ }
-  if (muted) return
-  if (!viVoice()) { refreshVoices(); if (!viVoice()) return }
-  const next = (i: number) => {
-    if (my !== token || i >= lines.length) return
-    tts(lines[i], () => next(i + 1))
-  }
-  next(0)
-}
-
 function tts(text: string, done: () => void) {
+  const v = viVoice()
+  if (!v) { done(); return } // không có giọng Việt: bỏ qua câu này thay vì đọc bằng giọng tiếng Anh
   try {
     const u = new SpeechSynthesisUtterance(text)
-    const v = viVoice()!
     u.voice = v
     u.lang = v.lang // một số máy bắt buộc lang khớp giọng
-    u.rate = 0.88 // chậm, mềm cho trẻ nhỏ
+    u.rate = 0.88
     u.pitch = 1.1
     u.onend = done
     speechSynthesis.speak(u)
   } catch { done() }
 }
 
-let ctx: AudioContext | null = null
+// Đọc lần lượt nhiều câu; gọi lại sẽ ngắt câu đang đọc
+export function speak(...lines: string[]) {
+  stopAll()
+  const my = token
+  if (muted) return
+  const next = (i: number) => {
+    if (my !== token || i >= lines.length) return
+    const buf = clipBuffer(lines[i])
+    if (!buf) { tts(lines[i], () => next(i + 1)); return }
+    buf.then(b => {
+      if (my !== token) return
+      const c = audio(), s = c.createBufferSource()
+      s.buffer = b
+      s.connect(c.destination)
+      s.onended = () => { if (source === s) source = null; setTimeout(() => next(i + 1), 120) } // nghỉ ngắn giữa các câu
+      source = s
+      s.start()
+    }).catch(() => tts(lines[i], () => next(i + 1)))
+  }
+  next(0)
+}
+
 export function tone(kind: 'good' | 'bad' | 'tap' | 'win') {
   if (muted) return
   try {
-    ctx ??= new AudioContext()
+    const c = audio()
     const notes = { good: [660, 880], bad: [300, 240], tap: [520], win: [523, 659, 784, 1046] }[kind]
     notes.forEach((f, i) => {
-      const o = ctx!.createOscillator(), g = ctx!.createGain()
-      const t = ctx!.currentTime + i * 0.11
+      const o = c.createOscillator(), g = c.createGain()
+      const t = c.currentTime + i * 0.11
       o.type = kind === 'bad' ? 'triangle' : 'sine'
       o.frequency.value = f
       g.gain.setValueAtTime(0.0001, t)
-      g.gain.exponentialRampToValueAtTime(0.25, t + 0.02)
+      g.gain.exponentialRampToValueAtTime(kind === 'tap' ? 0.12 : 0.2, t + 0.02)
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18)
-      o.connect(g).connect(ctx!.destination)
+      o.connect(g).connect(c.destination)
       o.start(t); o.stop(t + 0.2)
     })
   } catch { /* không có audio */ }

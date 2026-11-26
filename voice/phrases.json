@@ -1,0 +1,1590 @@
+[
+ {
+  "id": "4ecbb53e4495",
+  "text": "Chào bé! Hôm nay bé muốn luyện gì nè? Bé chạm vào một thẻ để nghe cô nói, chạm lần nữa để chọn nha."
+ },
+ {
+  "id": "a16a5478994c",
+  "text": "Giờ bé chọn cách chơi nha. Chạm để nghe, chạm lần nữa để bắt đầu."
+ },
+ {
+  "id": "1b4fe9c7030c",
+  "text": "Bé chọn ít nhất một thẻ trước nha."
+ },
+ {
+  "id": "35600ba59867",
+  "text": "Bàn tính đang là số mấy?"
+ },
+ {
+  "id": "8862367b6b9a",
+  "text": "Kết quả là mấy?"
+ },
+ {
+  "id": "e7d67c890262",
+  "text": "Bé sẵn sàng chưa? Nhìn kỹ nha!"
+ },
+ {
+  "id": "6d234f8c36b3",
+  "text": "Bé gạt số đầu tiên nha."
+ },
+ {
+  "id": "796cfe0aaa6b",
+  "text": "Mỗi hạt vàng là một, hạt đỏ là năm. Cột bên trái là hàng chục nha."
+ },
+ {
+  "id": "b74221936fe8",
+  "text": "Ồ! Bé có thêm một người bạn mới trong bộ sưu tập nè!"
+ },
+ {
+  "id": "494c5e6d784e",
+  "text": "Bé gạt số"
+ },
+ {
+  "id": "3f283a515abd",
+  "text": "Chưa đúng nè. Bàn tính đang là"
+ },
+ {
+  "id": "b185b1b20137",
+  "text": "Đọc số. Bé nhìn hạt trên bàn tính rồi nói ra số. Ví dụ: một hạt đỏ và hai hạt vàng là bảy."
+ },
+ {
+  "id": "5387c0665647",
+  "text": "Gạt số. Cô đọc số, bé gạt hạt cho đúng. Ví dụ: bốn mươi sáu."
+ },
+ {
+  "id": "0b316de7932b",
+  "text": "Cộng trừ trực tiếp. Thêm hoặc bớt hạt có sẵn. Ví dụ: ba cộng một bằng bốn."
+ },
+ {
+  "id": "ceac92250028",
+  "text": "Bạn nhỏ cộng. Ví dụ: ba cộng bốn, mình thêm năm rồi bớt một."
+ },
+ {
+  "id": "506532af4b67",
+  "text": "Bạn nhỏ trừ. Ví dụ: sáu trừ bốn, mình thêm một rồi bớt năm."
+ },
+ {
+  "id": "0e246690c049",
+  "text": "Bạn lớn cộng. Ví dụ: bảy cộng năm, mình bớt năm rồi thêm một ở cột chục."
+ },
+ {
+  "id": "22c87bc6153c",
+  "text": "Bạn lớn trừ. Ví dụ: mười hai trừ năm, mình bớt một ở cột chục rồi thêm năm."
+ },
+ {
+  "id": "318488adb4ba",
+  "text": "Kết hợp bạn lớn và bạn nhỏ. Ví dụ: sáu cộng sáu bằng mười hai."
+ },
+ {
+  "id": "d768594a81f3",
+  "text": "Hai chữ số tới chín mươi chín. Làm cột chục trước, cột đơn vị sau. Ví dụ: hai mươi lăm cộng ba mươi tám."
+ },
+ {
+  "id": "7f0382863072",
+  "text": "Đọc hạt. Bé nhìn bàn tính rồi chọn số đúng nha."
+ },
+ {
+  "id": "d4aa40bd7e38",
+  "text": "Gạt số. Cô đọc số, bé gạt trên bàn tính rồi bấm nút xanh nha."
+ },
+ {
+  "id": "09ed95a331e8",
+  "text": "Tính trên bàn tính. Số hiện từng cái, bé gạt theo từng bước nha."
+ },
+ {
+  "id": "2ddf2113b87f",
+  "text": "Bài dọc. Bé tính dãy số xếp hàng dọc rồi chọn kết quả nha."
+ },
+ {
+  "id": "3ebe1173ae41",
+  "text": "Flash anzan. Số hiện ra rồi biến mất, bé tưởng tượng bàn tính trong đầu và tính nha."
+ },
+ {
+  "id": "93010c3cc4e2",
+  "text": "Nghe tính. Bé nghe cô đọc phép tính, nhẩm trong đầu rồi chọn kết quả nha."
+ },
+ {
+  "id": "762fb587cc99",
+  "text": "Mức dễ nha."
+ },
+ {
+  "id": "976a6061b03c",
+  "text": "Mức vừa nha."
+ },
+ {
+  "id": "9e4dfe56731c",
+  "text": "Mức khó nha!"
+ },
+ {
+  "id": "6d126871b971",
+  "text": "Giỏi quá trời luôn!"
+ },
+ {
+  "id": "f3752ae2dd53",
+  "text": "Đúng rồi nè!"
+ },
+ {
+  "id": "31235cf13648",
+  "text": "Hoan hô bé!"
+ },
+ {
+  "id": "21a72e619902",
+  "text": "Bé thông minh quá!"
+ },
+ {
+  "id": "f68777eb8556",
+  "text": "Tuyệt vời luôn đó!"
+ },
+ {
+  "id": "50b0c4ddd31f",
+  "text": "Nhanh như chớp luôn nè!"
+ },
+ {
+  "id": "b3f2a0579ae9",
+  "text": "Oa, vừa nhanh vừa đúng!"
+ },
+ {
+  "id": "4e7cdb41391d",
+  "text": "Đúng rồi nè! Bé không bỏ cuộc, giỏi lắm!"
+ },
+ {
+  "id": "9ea1fff191f9",
+  "text": "Đó, bé làm được rồi nè!"
+ },
+ {
+  "id": "39aaf234030b",
+  "text": "Hông sao đâu, mình thử lại nha!"
+ },
+ {
+  "id": "1544e9170f98",
+  "text": "Gần đúng rồi đó, bé thử lần nữa nha!"
+ },
+ {
+  "id": "f51e59555b8b",
+  "text": "Bé cố lên, cô tin bé làm được mà!"
+ },
+ {
+  "id": "0825fa60e79e",
+  "text": "Đúng rồi!"
+ },
+ {
+  "id": "def23ebd8aaa",
+  "text": "Giỏi!"
+ },
+ {
+  "id": "683d7d391f3e",
+  "text": "Tiếp nè!"
+ },
+ {
+  "id": "afb296ff0647",
+  "text": "Cộng một: bé gạt thẳng vào luôn nha."
+ },
+ {
+  "id": "c8a077f8a839",
+  "text": "Mẹo bạn lớn: trừ một là bớt một ở cột chục, thêm chín."
+ },
+ {
+  "id": "5932a14d64a6",
+  "text": "Cộng hai: bé gạt thẳng vào luôn nha."
+ },
+ {
+  "id": "74382d4b5086",
+  "text": "Mẹo bạn lớn: trừ hai là bớt một ở cột chục, thêm tám."
+ },
+ {
+  "id": "87d5c5dc99f3",
+  "text": "Cộng ba: bé gạt thẳng vào luôn nha."
+ },
+ {
+  "id": "f98cf764dc84",
+  "text": "Mẹo bạn lớn: trừ ba là bớt một ở cột chục, thêm bảy."
+ },
+ {
+  "id": "ffcf169bb31f",
+  "text": "Cộng bốn: bé gạt thẳng vào luôn nha."
+ },
+ {
+  "id": "16ca8bdf6c8b",
+  "text": "Mẹo bạn lớn: trừ bốn là bớt một ở cột chục, thêm sáu."
+ },
+ {
+  "id": "52efd39cee8d",
+  "text": "Cộng năm: bé gạt thẳng vào luôn nha."
+ },
+ {
+  "id": "ba7991398806",
+  "text": "Mẹo bạn lớn: trừ năm là bớt một ở cột chục, thêm năm."
+ },
+ {
+  "id": "d6425cf1351c",
+  "text": "Cộng sáu: bé gạt thẳng vào luôn nha."
+ },
+ {
+  "id": "75c391974162",
+  "text": "Mẹo bạn lớn: trừ sáu là bớt một ở cột chục, thêm bốn."
+ },
+ {
+  "id": "d349cfb600e4",
+  "text": "Cộng bảy: bé gạt thẳng vào luôn nha."
+ },
+ {
+  "id": "15b91f3f36c9",
+  "text": "Mẹo bạn lớn: trừ bảy là bớt một ở cột chục, thêm ba."
+ },
+ {
+  "id": "0d1067d772e0",
+  "text": "Cộng tám: bé gạt thẳng vào luôn nha."
+ },
+ {
+  "id": "6ad0f878cb50",
+  "text": "Mẹo bạn lớn: trừ tám là bớt một ở cột chục, thêm hai."
+ },
+ {
+  "id": "a21dbb3a16af",
+  "text": "Cộng chín: bé gạt thẳng vào luôn nha."
+ },
+ {
+  "id": "749198eb84bc",
+  "text": "Mẹo bạn lớn: trừ chín là bớt một ở cột chục, thêm một."
+ },
+ {
+  "id": "95f48b911286",
+  "text": "Trừ một: bé gạt bớt ra luôn nha."
+ },
+ {
+  "id": "00ceb1f45eec",
+  "text": "Mẹo bạn nhỏ: cộng bốn là thêm năm, bớt một."
+ },
+ {
+  "id": "2a5949fee711",
+  "text": "Mẹo kết hợp: trừ sáu là bớt một ở cột chục, rồi thêm bốn bằng bạn nhỏ."
+ },
+ {
+  "id": "d7487726722a",
+  "text": "Mẹo bạn lớn: cộng chín là bớt một, thêm một ở cột chục."
+ },
+ {
+  "id": "886161158fa8",
+  "text": "Trừ hai: bé gạt bớt ra luôn nha."
+ },
+ {
+  "id": "3dd14c76c1f1",
+  "text": "Mẹo bạn nhỏ: cộng ba là thêm năm, bớt hai."
+ },
+ {
+  "id": "a2c30190ad60",
+  "text": "Mẹo kết hợp: trừ bảy là bớt một ở cột chục, rồi thêm ba bằng bạn nhỏ."
+ },
+ {
+  "id": "6abc4c0612a5",
+  "text": "Mẹo bạn lớn: cộng tám là bớt hai, thêm một ở cột chục."
+ },
+ {
+  "id": "2beb7ac51ede",
+  "text": "Mẹo bạn nhỏ: cộng hai là thêm năm, bớt ba."
+ },
+ {
+  "id": "6642a9f91168",
+  "text": "Trừ ba: bé gạt bớt ra luôn nha."
+ },
+ {
+  "id": "c67b6c47db5b",
+  "text": "Mẹo bạn lớn: cộng bảy là bớt ba, thêm một ở cột chục."
+ },
+ {
+  "id": "e24ae2be5614",
+  "text": "Mẹo kết hợp: trừ tám là bớt một ở cột chục, rồi thêm hai bằng bạn nhỏ."
+ },
+ {
+  "id": "8930f046b63c",
+  "text": "Mẹo bạn nhỏ: cộng một là thêm năm, bớt bốn."
+ },
+ {
+  "id": "4585c0027bd2",
+  "text": "Trừ bốn: bé gạt bớt ra luôn nha."
+ },
+ {
+  "id": "a4f289fcc06e",
+  "text": "Mẹo bạn lớn: cộng sáu là bớt bốn, thêm một ở cột chục."
+ },
+ {
+  "id": "13ba86cb0c63",
+  "text": "Mẹo kết hợp: trừ chín là bớt một ở cột chục, rồi thêm một bằng bạn nhỏ."
+ },
+ {
+  "id": "7369a15a4495",
+  "text": "Mẹo bạn nhỏ: trừ một là thêm bốn, bớt năm."
+ },
+ {
+  "id": "d9ed63d48f06",
+  "text": "Mẹo bạn nhỏ: trừ hai là thêm ba, bớt năm."
+ },
+ {
+  "id": "e586da92417e",
+  "text": "Mẹo bạn nhỏ: trừ ba là thêm hai, bớt năm."
+ },
+ {
+  "id": "db465c00d67f",
+  "text": "Mẹo bạn nhỏ: trừ bốn là thêm một, bớt năm."
+ },
+ {
+  "id": "f027a2d12061",
+  "text": "Mẹo bạn lớn: cộng năm là bớt năm, thêm một ở cột chục."
+ },
+ {
+  "id": "db149309357d",
+  "text": "Trừ năm: bé gạt bớt ra luôn nha."
+ },
+ {
+  "id": "f274f67d671f",
+  "text": "Mẹo kết hợp: cộng sáu là bớt bốn bằng bạn nhỏ, rồi thêm một ở cột chục."
+ },
+ {
+  "id": "f214313406b9",
+  "text": "Mẹo kết hợp: cộng bảy là bớt ba bằng bạn nhỏ, rồi thêm một ở cột chục."
+ },
+ {
+  "id": "9f30b3e9d84b",
+  "text": "Mẹo kết hợp: cộng tám là bớt hai bằng bạn nhỏ, rồi thêm một ở cột chục."
+ },
+ {
+  "id": "c3a768189adf",
+  "text": "Mẹo kết hợp: cộng chín là bớt một bằng bạn nhỏ, rồi thêm một ở cột chục."
+ },
+ {
+  "id": "6a62385b8a06",
+  "text": "Mẹo bạn lớn: cộng bốn là bớt sáu, thêm một ở cột chục."
+ },
+ {
+  "id": "036726d743f4",
+  "text": "Trừ sáu: bé gạt bớt ra luôn nha."
+ },
+ {
+  "id": "0ceee620bfa4",
+  "text": "Mẹo bạn lớn: cộng ba là bớt bảy, thêm một ở cột chục."
+ },
+ {
+  "id": "65732f35f2c5",
+  "text": "Trừ bảy: bé gạt bớt ra luôn nha."
+ },
+ {
+  "id": "6b4b41cecbd6",
+  "text": "Mẹo bạn lớn: cộng hai là bớt tám, thêm một ở cột chục."
+ },
+ {
+  "id": "c8c0bcd0c1cf",
+  "text": "Trừ tám: bé gạt bớt ra luôn nha."
+ },
+ {
+  "id": "4c7abef8dfe6",
+  "text": "Mẹo bạn lớn: cộng một là bớt chín, thêm một ở cột chục."
+ },
+ {
+  "id": "fdd7751bfb93",
+  "text": "Trừ chín: bé gạt bớt ra luôn nha."
+ },
+ {
+  "id": "3b4a527f1d19",
+  "text": "Không"
+ },
+ {
+  "id": "c93e6d4987af",
+  "text": "Một"
+ },
+ {
+  "id": "9a1faa9cf4c9",
+  "text": "Thêm một."
+ },
+ {
+  "id": "7412f06a2254",
+  "text": "Bớt một."
+ },
+ {
+  "id": "916c7bfc6996",
+  "text": "Hai"
+ },
+ {
+  "id": "181194efa012",
+  "text": "Thêm hai."
+ },
+ {
+  "id": "b2cd14bd1257",
+  "text": "Bớt hai."
+ },
+ {
+  "id": "2fd22ce656b8",
+  "text": "Ba"
+ },
+ {
+  "id": "3a747d6aab38",
+  "text": "Thêm ba."
+ },
+ {
+  "id": "3ff630b59c00",
+  "text": "Bớt ba."
+ },
+ {
+  "id": "8c0bddbf9607",
+  "text": "Bốn"
+ },
+ {
+  "id": "0167f62bb525",
+  "text": "Thêm bốn."
+ },
+ {
+  "id": "90642ede2305",
+  "text": "Bớt bốn."
+ },
+ {
+  "id": "98926c7e765d",
+  "text": "Năm"
+ },
+ {
+  "id": "e64152da0627",
+  "text": "Thêm năm."
+ },
+ {
+  "id": "12ee6ca57cb7",
+  "text": "Bớt năm."
+ },
+ {
+  "id": "8d7feaa085f9",
+  "text": "Sáu"
+ },
+ {
+  "id": "7874421887c4",
+  "text": "Thêm sáu."
+ },
+ {
+  "id": "d316d849c7eb",
+  "text": "Bớt sáu."
+ },
+ {
+  "id": "ecfd1f8b4a3d",
+  "text": "Bảy"
+ },
+ {
+  "id": "edcb33f7a302",
+  "text": "Thêm bảy."
+ },
+ {
+  "id": "805792a02a80",
+  "text": "Bớt bảy."
+ },
+ {
+  "id": "0e3fc5e24cef",
+  "text": "Tám"
+ },
+ {
+  "id": "779508211648",
+  "text": "Thêm tám."
+ },
+ {
+  "id": "8e0da9406a05",
+  "text": "Bớt tám."
+ },
+ {
+  "id": "c8fe0b374234",
+  "text": "Chín"
+ },
+ {
+  "id": "50b40ba3d012",
+  "text": "Thêm chín."
+ },
+ {
+  "id": "849a5720d6ec",
+  "text": "Bớt chín."
+ },
+ {
+  "id": "6f2ebecd905b",
+  "text": "Mười"
+ },
+ {
+  "id": "4fa199627ea5",
+  "text": "Thêm mười."
+ },
+ {
+  "id": "5269831a63e4",
+  "text": "Bớt mười."
+ },
+ {
+  "id": "bda6ef86cf08",
+  "text": "Mười một"
+ },
+ {
+  "id": "e794a92702fa",
+  "text": "Thêm mười một."
+ },
+ {
+  "id": "2579421b7f91",
+  "text": "Bớt mười một."
+ },
+ {
+  "id": "60b9251d89be",
+  "text": "Mười hai"
+ },
+ {
+  "id": "7b62a5fb62f0",
+  "text": "Thêm mười hai."
+ },
+ {
+  "id": "7f0938a8cab9",
+  "text": "Bớt mười hai."
+ },
+ {
+  "id": "f9b9c6a75b2b",
+  "text": "Mười ba"
+ },
+ {
+  "id": "8cb2402913da",
+  "text": "Thêm mười ba."
+ },
+ {
+  "id": "9ec3056e1511",
+  "text": "Bớt mười ba."
+ },
+ {
+  "id": "8208e433dac7",
+  "text": "Mười bốn"
+ },
+ {
+  "id": "7a56b4e8dfc9",
+  "text": "Thêm mười bốn."
+ },
+ {
+  "id": "d27340571d70",
+  "text": "Bớt mười bốn."
+ },
+ {
+  "id": "d18a7c31c854",
+  "text": "Mười lăm"
+ },
+ {
+  "id": "db333a06090b",
+  "text": "Thêm mười lăm."
+ },
+ {
+  "id": "74b31acba3ba",
+  "text": "Bớt mười lăm."
+ },
+ {
+  "id": "93eb8e4eaf40",
+  "text": "Mười sáu"
+ },
+ {
+  "id": "645abb624273",
+  "text": "Thêm mười sáu."
+ },
+ {
+  "id": "494f4027c1b6",
+  "text": "Bớt mười sáu."
+ },
+ {
+  "id": "a5f54aa7fa95",
+  "text": "Mười bảy"
+ },
+ {
+  "id": "25d744d00651",
+  "text": "Thêm mười bảy."
+ },
+ {
+  "id": "371e77ac0db7",
+  "text": "Bớt mười bảy."
+ },
+ {
+  "id": "7ad7e9e6d46f",
+  "text": "Mười tám"
+ },
+ {
+  "id": "a863974c2880",
+  "text": "Thêm mười tám."
+ },
+ {
+  "id": "e3d276008b16",
+  "text": "Bớt mười tám."
+ },
+ {
+  "id": "167a40395175",
+  "text": "Mười chín"
+ },
+ {
+  "id": "ba73d29fa5b2",
+  "text": "Thêm mười chín."
+ },
+ {
+  "id": "b8102ebaa790",
+  "text": "Bớt mười chín."
+ },
+ {
+  "id": "3734ea816af2",
+  "text": "Hai mươi"
+ },
+ {
+  "id": "cd67fcc80ad6",
+  "text": "Thêm hai mươi."
+ },
+ {
+  "id": "edbc24d8b6f1",
+  "text": "Bớt hai mươi."
+ },
+ {
+  "id": "e53cbd115f99",
+  "text": "Hai mươi mốt"
+ },
+ {
+  "id": "a51b44ad35ab",
+  "text": "Thêm hai mươi mốt."
+ },
+ {
+  "id": "846ec223c88c",
+  "text": "Bớt hai mươi mốt."
+ },
+ {
+  "id": "63a1c37aa0c7",
+  "text": "Hai mươi hai"
+ },
+ {
+  "id": "d0be6c30bfe3",
+  "text": "Thêm hai mươi hai."
+ },
+ {
+  "id": "aab6b85440bf",
+  "text": "Bớt hai mươi hai."
+ },
+ {
+  "id": "17e7ce515fff",
+  "text": "Hai mươi ba"
+ },
+ {
+  "id": "7557e45f415d",
+  "text": "Thêm hai mươi ba."
+ },
+ {
+  "id": "7558dcb42e40",
+  "text": "Bớt hai mươi ba."
+ },
+ {
+  "id": "8d13485f910d",
+  "text": "Hai mươi tư"
+ },
+ {
+  "id": "20df847645e7",
+  "text": "Thêm hai mươi tư."
+ },
+ {
+  "id": "36763cff85ab",
+  "text": "Bớt hai mươi tư."
+ },
+ {
+  "id": "c8e54c0dd0f6",
+  "text": "Hai mươi lăm"
+ },
+ {
+  "id": "9605ac96b3f4",
+  "text": "Thêm hai mươi lăm."
+ },
+ {
+  "id": "223572f63dc5",
+  "text": "Bớt hai mươi lăm."
+ },
+ {
+  "id": "ba8c0ae7e3d0",
+  "text": "Hai mươi sáu"
+ },
+ {
+  "id": "8f311ce00835",
+  "text": "Thêm hai mươi sáu."
+ },
+ {
+  "id": "652935cf2d39",
+  "text": "Bớt hai mươi sáu."
+ },
+ {
+  "id": "8ba132187df1",
+  "text": "Hai mươi bảy"
+ },
+ {
+  "id": "57920388072a",
+  "text": "Thêm hai mươi bảy."
+ },
+ {
+  "id": "6f6457759a10",
+  "text": "Bớt hai mươi bảy."
+ },
+ {
+  "id": "cdaac12f64af",
+  "text": "Hai mươi tám"
+ },
+ {
+  "id": "a078a333a639",
+  "text": "Thêm hai mươi tám."
+ },
+ {
+  "id": "0151890b0882",
+  "text": "Bớt hai mươi tám."
+ },
+ {
+  "id": "1d92240e7e07",
+  "text": "Hai mươi chín"
+ },
+ {
+  "id": "5ea29c021e5a",
+  "text": "Thêm hai mươi chín."
+ },
+ {
+  "id": "e5094f53ec15",
+  "text": "Bớt hai mươi chín."
+ },
+ {
+  "id": "0229a5d2342f",
+  "text": "Ba mươi"
+ },
+ {
+  "id": "9512f0fa75aa",
+  "text": "Thêm ba mươi."
+ },
+ {
+  "id": "1e1802a84f19",
+  "text": "Bớt ba mươi."
+ },
+ {
+  "id": "2a95f29078a1",
+  "text": "Ba mươi mốt"
+ },
+ {
+  "id": "395d278ba8e1",
+  "text": "Thêm ba mươi mốt."
+ },
+ {
+  "id": "f2080419d020",
+  "text": "Bớt ba mươi mốt."
+ },
+ {
+  "id": "1dbbbf62f854",
+  "text": "Ba mươi hai"
+ },
+ {
+  "id": "23036a7cedf1",
+  "text": "Thêm ba mươi hai."
+ },
+ {
+  "id": "4f0c841b23cb",
+  "text": "Bớt ba mươi hai."
+ },
+ {
+  "id": "a55db816a593",
+  "text": "Ba mươi ba"
+ },
+ {
+  "id": "a3cb47bbdc31",
+  "text": "Thêm ba mươi ba."
+ },
+ {
+  "id": "e7fbe67263be",
+  "text": "Bớt ba mươi ba."
+ },
+ {
+  "id": "4d29aac701f8",
+  "text": "Ba mươi tư"
+ },
+ {
+  "id": "18f7b185ed88",
+  "text": "Thêm ba mươi tư."
+ },
+ {
+  "id": "ee7762325d76",
+  "text": "Bớt ba mươi tư."
+ },
+ {
+  "id": "820309f43e29",
+  "text": "Ba mươi lăm"
+ },
+ {
+  "id": "c94764e84aff",
+  "text": "Thêm ba mươi lăm."
+ },
+ {
+  "id": "5c1bcd937928",
+  "text": "Bớt ba mươi lăm."
+ },
+ {
+  "id": "638fe7effea7",
+  "text": "Ba mươi sáu"
+ },
+ {
+  "id": "b8a3cf728d71",
+  "text": "Thêm ba mươi sáu."
+ },
+ {
+  "id": "6f39740c420a",
+  "text": "Bớt ba mươi sáu."
+ },
+ {
+  "id": "5b659eaae124",
+  "text": "Ba mươi bảy"
+ },
+ {
+  "id": "e94f3240c848",
+  "text": "Thêm ba mươi bảy."
+ },
+ {
+  "id": "8005c60103ff",
+  "text": "Bớt ba mươi bảy."
+ },
+ {
+  "id": "1223763e8f71",
+  "text": "Ba mươi tám"
+ },
+ {
+  "id": "3fb79f76d7ca",
+  "text": "Thêm ba mươi tám."
+ },
+ {
+  "id": "e086726529a9",
+  "text": "Bớt ba mươi tám."
+ },
+ {
+  "id": "0a2dabe27553",
+  "text": "Ba mươi chín"
+ },
+ {
+  "id": "70da88f82a52",
+  "text": "Thêm ba mươi chín."
+ },
+ {
+  "id": "e9214a75a614",
+  "text": "Bớt ba mươi chín."
+ },
+ {
+  "id": "95ae8afc4b17",
+  "text": "Bốn mươi"
+ },
+ {
+  "id": "5662a27d4f8f",
+  "text": "Thêm bốn mươi."
+ },
+ {
+  "id": "7d0bd1ced6c4",
+  "text": "Bớt bốn mươi."
+ },
+ {
+  "id": "c52908330164",
+  "text": "Bốn mươi mốt"
+ },
+ {
+  "id": "5a9553b864d9",
+  "text": "Thêm bốn mươi mốt."
+ },
+ {
+  "id": "69bd3fca5e15",
+  "text": "Bớt bốn mươi mốt."
+ },
+ {
+  "id": "ffa1a2b18c35",
+  "text": "Bốn mươi hai"
+ },
+ {
+  "id": "7c56f6479fad",
+  "text": "Thêm bốn mươi hai."
+ },
+ {
+  "id": "00a30f6f2781",
+  "text": "Bớt bốn mươi hai."
+ },
+ {
+  "id": "4e08158d8af8",
+  "text": "Bốn mươi ba"
+ },
+ {
+  "id": "c13c7834abf8",
+  "text": "Thêm bốn mươi ba."
+ },
+ {
+  "id": "2d7f8f8c3839",
+  "text": "Bớt bốn mươi ba."
+ },
+ {
+  "id": "a4ff493342db",
+  "text": "Bốn mươi tư"
+ },
+ {
+  "id": "a3fac57e5b22",
+  "text": "Thêm bốn mươi tư."
+ },
+ {
+  "id": "10c4dcdb2b5b",
+  "text": "Bớt bốn mươi tư."
+ },
+ {
+  "id": "bd082c1d0a37",
+  "text": "Bốn mươi lăm"
+ },
+ {
+  "id": "615ee09b4319",
+  "text": "Thêm bốn mươi lăm."
+ },
+ {
+  "id": "947c4cb9cad7",
+  "text": "Bớt bốn mươi lăm."
+ },
+ {
+  "id": "9594caa84612",
+  "text": "Bốn mươi sáu"
+ },
+ {
+  "id": "2b97e7e73182",
+  "text": "Thêm bốn mươi sáu."
+ },
+ {
+  "id": "d44d220ac177",
+  "text": "Bớt bốn mươi sáu."
+ },
+ {
+  "id": "eba901a6b4d9",
+  "text": "Bốn mươi bảy"
+ },
+ {
+  "id": "10c6f270d628",
+  "text": "Thêm bốn mươi bảy."
+ },
+ {
+  "id": "9e36305bb354",
+  "text": "Bớt bốn mươi bảy."
+ },
+ {
+  "id": "89247faa76cd",
+  "text": "Bốn mươi tám"
+ },
+ {
+  "id": "b264ff29d58e",
+  "text": "Thêm bốn mươi tám."
+ },
+ {
+  "id": "bf99c6f3cb22",
+  "text": "Bớt bốn mươi tám."
+ },
+ {
+  "id": "749de99662f3",
+  "text": "Bốn mươi chín"
+ },
+ {
+  "id": "a5633ed9f53c",
+  "text": "Thêm bốn mươi chín."
+ },
+ {
+  "id": "f53b28e7b1cc",
+  "text": "Bớt bốn mươi chín."
+ },
+ {
+  "id": "2b62a023206e",
+  "text": "Năm mươi"
+ },
+ {
+  "id": "814d5478b902",
+  "text": "Thêm năm mươi."
+ },
+ {
+  "id": "d545d1ac3aa2",
+  "text": "Bớt năm mươi."
+ },
+ {
+  "id": "c9778359c6eb",
+  "text": "Năm mươi mốt"
+ },
+ {
+  "id": "361792563e56",
+  "text": "Thêm năm mươi mốt."
+ },
+ {
+  "id": "61e78cc308b3",
+  "text": "Bớt năm mươi mốt."
+ },
+ {
+  "id": "a09c26380f0c",
+  "text": "Năm mươi hai"
+ },
+ {
+  "id": "6a60c66c257f",
+  "text": "Thêm năm mươi hai."
+ },
+ {
+  "id": "d13d9eed5bf5",
+  "text": "Bớt năm mươi hai."
+ },
+ {
+  "id": "1b79acaab154",
+  "text": "Năm mươi ba"
+ },
+ {
+  "id": "28bbca0936be",
+  "text": "Thêm năm mươi ba."
+ },
+ {
+  "id": "8788058d24f6",
+  "text": "Bớt năm mươi ba."
+ },
+ {
+  "id": "57dd29bbab0d",
+  "text": "Năm mươi tư"
+ },
+ {
+  "id": "c6fd6b27c7b6",
+  "text": "Thêm năm mươi tư."
+ },
+ {
+  "id": "4f2d0f30a5bf",
+  "text": "Bớt năm mươi tư."
+ },
+ {
+  "id": "9fc341666bc7",
+  "text": "Năm mươi lăm"
+ },
+ {
+  "id": "d457dad9e0f9",
+  "text": "Thêm năm mươi lăm."
+ },
+ {
+  "id": "ae5a7ef5b306",
+  "text": "Bớt năm mươi lăm."
+ },
+ {
+  "id": "1d08ea941bee",
+  "text": "Năm mươi sáu"
+ },
+ {
+  "id": "8df548efd9f7",
+  "text": "Thêm năm mươi sáu."
+ },
+ {
+  "id": "92eccabf1853",
+  "text": "Bớt năm mươi sáu."
+ },
+ {
+  "id": "ec1137178517",
+  "text": "Năm mươi bảy"
+ },
+ {
+  "id": "ed63836c009a",
+  "text": "Thêm năm mươi bảy."
+ },
+ {
+  "id": "4ae7499ae4f1",
+  "text": "Bớt năm mươi bảy."
+ },
+ {
+  "id": "f476d04df843",
+  "text": "Năm mươi tám"
+ },
+ {
+  "id": "025f26d5ab5b",
+  "text": "Thêm năm mươi tám."
+ },
+ {
+  "id": "99d1c0142ab6",
+  "text": "Bớt năm mươi tám."
+ },
+ {
+  "id": "3ca759ae7788",
+  "text": "Năm mươi chín"
+ },
+ {
+  "id": "8bfe1e991c31",
+  "text": "Thêm năm mươi chín."
+ },
+ {
+  "id": "6065f1a7d602",
+  "text": "Bớt năm mươi chín."
+ },
+ {
+  "id": "449e7548e60e",
+  "text": "Sáu mươi"
+ },
+ {
+  "id": "da512b86522c",
+  "text": "Thêm sáu mươi."
+ },
+ {
+  "id": "b79cfafd189a",
+  "text": "Bớt sáu mươi."
+ },
+ {
+  "id": "8495757e5280",
+  "text": "Sáu mươi mốt"
+ },
+ {
+  "id": "4f9fc06db6d9",
+  "text": "Thêm sáu mươi mốt."
+ },
+ {
+  "id": "dd92f7684384",
+  "text": "Bớt sáu mươi mốt."
+ },
+ {
+  "id": "837ee767cc1c",
+  "text": "Sáu mươi hai"
+ },
+ {
+  "id": "2aa66e6e0eea",
+  "text": "Thêm sáu mươi hai."
+ },
+ {
+  "id": "31a3bda4ba5c",
+  "text": "Bớt sáu mươi hai."
+ },
+ {
+  "id": "7942f4a0cdeb",
+  "text": "Sáu mươi ba"
+ },
+ {
+  "id": "4c99936489c3",
+  "text": "Thêm sáu mươi ba."
+ },
+ {
+  "id": "b4c230af3281",
+  "text": "Bớt sáu mươi ba."
+ },
+ {
+  "id": "de908315d70d",
+  "text": "Sáu mươi tư"
+ },
+ {
+  "id": "3e66f067b677",
+  "text": "Thêm sáu mươi tư."
+ },
+ {
+  "id": "7275135a86fc",
+  "text": "Bớt sáu mươi tư."
+ },
+ {
+  "id": "7a8e279fe16b",
+  "text": "Sáu mươi lăm"
+ },
+ {
+  "id": "44666172a9d9",
+  "text": "Thêm sáu mươi lăm."
+ },
+ {
+  "id": "b6387dc4c1a1",
+  "text": "Bớt sáu mươi lăm."
+ },
+ {
+  "id": "a74b61f28c14",
+  "text": "Sáu mươi sáu"
+ },
+ {
+  "id": "fe63ebe86a3a",
+  "text": "Thêm sáu mươi sáu."
+ },
+ {
+  "id": "25c87f262710",
+  "text": "Bớt sáu mươi sáu."
+ },
+ {
+  "id": "53fd5de3bd85",
+  "text": "Sáu mươi bảy"
+ },
+ {
+  "id": "e0dfaaee1efa",
+  "text": "Thêm sáu mươi bảy."
+ },
+ {
+  "id": "d80a33bc9f9f",
+  "text": "Bớt sáu mươi bảy."
+ },
+ {
+  "id": "c118e3a413e4",
+  "text": "Sáu mươi tám"
+ },
+ {
+  "id": "f3d3573f165f",
+  "text": "Thêm sáu mươi tám."
+ },
+ {
+  "id": "7e7d4b1cee6d",
+  "text": "Bớt sáu mươi tám."
+ },
+ {
+  "id": "28c959ddb64b",
+  "text": "Sáu mươi chín"
+ },
+ {
+  "id": "5186184e7695",
+  "text": "Thêm sáu mươi chín."
+ },
+ {
+  "id": "f8fa5ede7258",
+  "text": "Bớt sáu mươi chín."
+ },
+ {
+  "id": "7e23e3b63700",
+  "text": "Bảy mươi"
+ },
+ {
+  "id": "9ce2f2746171",
+  "text": "Thêm bảy mươi."
+ },
+ {
+  "id": "67d4b24d8ca5",
+  "text": "Bớt bảy mươi."
+ },
+ {
+  "id": "624fe707e23c",
+  "text": "Bảy mươi mốt"
+ },
+ {
+  "id": "331cb3a130be",
+  "text": "Thêm bảy mươi mốt."
+ },
+ {
+  "id": "2239390fd648",
+  "text": "Bớt bảy mươi mốt."
+ },
+ {
+  "id": "496c91e1417b",
+  "text": "Bảy mươi hai"
+ },
+ {
+  "id": "b471bc07edfb",
+  "text": "Thêm bảy mươi hai."
+ },
+ {
+  "id": "ae8dbe6b7f38",
+  "text": "Bớt bảy mươi hai."
+ },
+ {
+  "id": "f4ac45bd50f6",
+  "text": "Bảy mươi ba"
+ },
+ {
+  "id": "174135b727b3",
+  "text": "Thêm bảy mươi ba."
+ },
+ {
+  "id": "9365a33eddd7",
+  "text": "Bớt bảy mươi ba."
+ },
+ {
+  "id": "ca65d500da57",
+  "text": "Bảy mươi tư"
+ },
+ {
+  "id": "2b0c956dba35",
+  "text": "Thêm bảy mươi tư."
+ },
+ {
+  "id": "1464481e46f7",
+  "text": "Bớt bảy mươi tư."
+ },
+ {
+  "id": "ab2fb99d3fa4",
+  "text": "Bảy mươi lăm"
+ },
+ {
+  "id": "4f7b45d3e47b",
+  "text": "Thêm bảy mươi lăm."
+ },
+ {
+  "id": "464fdf0f748b",
+  "text": "Bớt bảy mươi lăm."
+ },
+ {
+  "id": "20268d74feed",
+  "text": "Bảy mươi sáu"
+ },
+ {
+  "id": "1eb6e8095053",
+  "text": "Thêm bảy mươi sáu."
+ },
+ {
+  "id": "12018fbf2e3f",
+  "text": "Bớt bảy mươi sáu."
+ },
+ {
+  "id": "9c777e1ddb0d",
+  "text": "Bảy mươi bảy"
+ },
+ {
+  "id": "a454e7e780a4",
+  "text": "Thêm bảy mươi bảy."
+ },
+ {
+  "id": "cf8712bbe447",
+  "text": "Bớt bảy mươi bảy."
+ },
+ {
+  "id": "44aa3822092c",
+  "text": "Bảy mươi tám"
+ },
+ {
+  "id": "9d64847edd59",
+  "text": "Thêm bảy mươi tám."
+ },
+ {
+  "id": "8e0a79037282",
+  "text": "Bớt bảy mươi tám."
+ },
+ {
+  "id": "6af578c9c30a",
+  "text": "Bảy mươi chín"
+ },
+ {
+  "id": "245b41834c09",
+  "text": "Thêm bảy mươi chín."
+ },
+ {
+  "id": "0745cd188e50",
+  "text": "Bớt bảy mươi chín."
+ },
+ {
+  "id": "d68a7aa3af5a",
+  "text": "Tám mươi"
+ },
+ {
+  "id": "80150ed2326f",
+  "text": "Thêm tám mươi."
+ },
+ {
+  "id": "98ff4c3bca49",
+  "text": "Bớt tám mươi."
+ },
+ {
+  "id": "5eac87c1c09d",
+  "text": "Tám mươi mốt"
+ },
+ {
+  "id": "45ee035f8d39",
+  "text": "Thêm tám mươi mốt."
+ },
+ {
+  "id": "07f863057909",
+  "text": "Bớt tám mươi mốt."
+ },
+ {
+  "id": "d02fb4d77f69",
+  "text": "Tám mươi hai"
+ },
+ {
+  "id": "89d5ff5f03d6",
+  "text": "Thêm tám mươi hai."
+ },
+ {
+  "id": "1fec2b59daff",
+  "text": "Bớt tám mươi hai."
+ },
+ {
+  "id": "216fcb520a21",
+  "text": "Tám mươi ba"
+ },
+ {
+  "id": "3ede9a3ac4ec",
+  "text": "Thêm tám mươi ba."
+ },
+ {
+  "id": "c8670b13a676",
+  "text": "Bớt tám mươi ba."
+ },
+ {
+  "id": "56d23ab8c46b",
+  "text": "Tám mươi tư"
+ },
+ {
+  "id": "aaed9332acd4",
+  "text": "Thêm tám mươi tư."
+ },
+ {
+  "id": "f6d5a4056094",
+  "text": "Bớt tám mươi tư."
+ },
+ {
+  "id": "98aedbacb52e",
+  "text": "Tám mươi lăm"
+ },
+ {
+  "id": "0a8b59eea27a",
+  "text": "Thêm tám mươi lăm."
+ },
+ {
+  "id": "98211cf47839",
+  "text": "Bớt tám mươi lăm."
+ },
+ {
+  "id": "17d7b5888e1c",
+  "text": "Tám mươi sáu"
+ },
+ {
+  "id": "92d10a1ed7ff",
+  "text": "Thêm tám mươi sáu."
+ },
+ {
+  "id": "803442f9c4fa",
+  "text": "Bớt tám mươi sáu."
+ },
+ {
+  "id": "703e5ee70380",
+  "text": "Tám mươi bảy"
+ },
+ {
+  "id": "16a4fdf21db6",
+  "text": "Thêm tám mươi bảy."
+ },
+ {
+  "id": "d10f04ef6961",
+  "text": "Bớt tám mươi bảy."
+ },
+ {
+  "id": "7af052774872",
+  "text": "Tám mươi tám"
+ },
+ {
+  "id": "55b0d7e4ccdc",
+  "text": "Thêm tám mươi tám."
+ },
+ {
+  "id": "0d9040ef93a4",
+  "text": "Bớt tám mươi tám."
+ },
+ {
+  "id": "c842b986cd7c",
+  "text": "Tám mươi chín"
+ },
+ {
+  "id": "7e1f3381da41",
+  "text": "Thêm tám mươi chín."
+ },
+ {
+  "id": "3729709a669b",
+  "text": "Bớt tám mươi chín."
+ },
+ {
+  "id": "6b300fa95f7c",
+  "text": "Chín mươi"
+ },
+ {
+  "id": "e3b5a6b62763",
+  "text": "Thêm chín mươi."
+ },
+ {
+  "id": "70287a726f3c",
+  "text": "Bớt chín mươi."
+ },
+ {
+  "id": "31e2354322c5",
+  "text": "Chín mươi mốt"
+ },
+ {
+  "id": "30545c53f788",
+  "text": "Thêm chín mươi mốt."
+ },
+ {
+  "id": "887919291ad1",
+  "text": "Bớt chín mươi mốt."
+ },
+ {
+  "id": "b3ca99514e45",
+  "text": "Chín mươi hai"
+ },
+ {
+  "id": "a37e3a015f6a",
+  "text": "Thêm chín mươi hai."
+ },
+ {
+  "id": "9b9fe5add273",
+  "text": "Bớt chín mươi hai."
+ },
+ {
+  "id": "609e295fb192",
+  "text": "Chín mươi ba"
+ },
+ {
+  "id": "3dab44634818",
+  "text": "Thêm chín mươi ba."
+ },
+ {
+  "id": "2ef55514f25d",
+  "text": "Bớt chín mươi ba."
+ },
+ {
+  "id": "7090fe33eb65",
+  "text": "Chín mươi tư"
+ },
+ {
+  "id": "d448be0f2ecb",
+  "text": "Thêm chín mươi tư."
+ },
+ {
+  "id": "56870bd804d0",
+  "text": "Bớt chín mươi tư."
+ },
+ {
+  "id": "5ffa98c87aec",
+  "text": "Chín mươi lăm"
+ },
+ {
+  "id": "0e96fb30f798",
+  "text": "Thêm chín mươi lăm."
+ },
+ {
+  "id": "a00d1a7693ef",
+  "text": "Bớt chín mươi lăm."
+ },
+ {
+  "id": "2d0425214897",
+  "text": "Chín mươi sáu"
+ },
+ {
+  "id": "2a7bec3a5fc4",
+  "text": "Thêm chín mươi sáu."
+ },
+ {
+  "id": "1095df39220e",
+  "text": "Bớt chín mươi sáu."
+ },
+ {
+  "id": "a9eff1f55344",
+  "text": "Chín mươi bảy"
+ },
+ {
+  "id": "26182eeccab6",
+  "text": "Thêm chín mươi bảy."
+ },
+ {
+  "id": "25a6f109823f",
+  "text": "Bớt chín mươi bảy."
+ },
+ {
+  "id": "1cb131223d42",
+  "text": "Chín mươi tám"
+ },
+ {
+  "id": "4140ba16c2b9",
+  "text": "Thêm chín mươi tám."
+ },
+ {
+  "id": "67e78c534bd6",
+  "text": "Bớt chín mươi tám."
+ },
+ {
+  "id": "1a0bd5e7a1ec",
+  "text": "Chín mươi chín"
+ },
+ {
+  "id": "796acd3bb188",
+  "text": "Thêm chín mươi chín."
+ },
+ {
+  "id": "85a4d00d3944",
+  "text": "Bớt chín mươi chín."
+ },
+ {
+  "id": "f3947a74456c",
+  "text": "Hoan hô! Bé làm đúng gần hết luôn. Giỏi quá trời!"
+ },
+ {
+  "id": "6e30c76a6c72",
+  "text": "Bé làm tốt lắm nè. Chơi thêm lượt nữa là giỏi hơn nữa nha!"
+ },
+ {
+  "id": "73c924938a3d",
+  "text": "Bé đã cố gắng lắm rồi. Mình chơi lại nha, cô ở đây với bé nè!"
+ }
+]

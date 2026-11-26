@@ -1,7 +1,7 @@
 // Kho câu nói của "cô" (giọng nữ miền Nam): giới thiệu, câu hỏi, khen, dạy, động viên, kết quả.
 // Đọc bằng giọng tiếng Việt có sẵn trên máy (Web Speech API).
 import { numberWord } from './game'
-import type { Skill } from './soroban'
+import { allFormulaSays, type Skill } from './soroban'
 
 const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)]
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
@@ -38,8 +38,9 @@ export const ASK_READ = 'Bàn tính đang là số mấy?'
 export const ASK_SUM = 'Kết quả là mấy?'
 export const READY = 'Bé sẵn sàng chưa? Nhìn kỹ nha!'
 export const CALC_FIRST = 'Bé gạt số đầu tiên nha.'
-export const PLUS = 'thêm', MINUS = 'bớt'
 export const DIFF_SAY = ['Mức dễ nha.', 'Mức vừa nha.', 'Mức khó nha!']
+// Mỗi số hạng là một câu liền ("Thêm năm") để đọc tự nhiên khi thu sẵn
+export const termLine = (op: string, n: number) => `${op === '+' ? 'Thêm' : 'Bớt'} ${numberWord(n)}.`
 export const askSet = (n: number) => ['Bé gạt số', saysNumber(n)]
 export const abacusNow = (n: number) => ['Chưa đúng nè. Bàn tính đang là', saysNumber(n)]
 export const TEACH_READ = 'Mỗi hạt vàng là một, hạt đỏ là năm. Cột bên trái là hàng chục nha.'
@@ -60,4 +61,15 @@ export function resultLine(correct: number, total: number) {
   if (r >= 0.9) return 'Hoan hô! Bé làm đúng gần hết luôn. Giỏi quá trời!'
   if (r >= 0.6) return 'Bé làm tốt lắm nè. Chơi thêm lượt nữa là giỏi hơn nữa nha!'
   return 'Bé đã cố gắng lắm rồi. Mình chơi lại nha, cô ở đây với bé nè!'
+}
+
+// Toàn bộ câu app có thể đọc: dùng để thu sẵn audio (scripts/gen-voice.py chạy trên Mac mini)
+export function allPhrases(): string[] {
+  const out = new Set<string>([HELLO, PICK_MODE, NEED_SKILL, ASK_READ, ASK_SUM, READY, CALC_FIRST, TEACH_READ, UNLOCK,
+    'Bé gạt số', 'Chưa đúng nè. Bàn tính đang là',
+    ...Object.values(SKILL_SAY), ...Object.values(MODE_SAY), ...DIFF_SAY, ...PRAISE, ...PRAISE_FAST, ...PRAISE_RETRY, ...ENCOURAGE, ...STEP_OK,
+    ...allFormulaSays()])
+  for (let n = 0; n <= 99; n++) { out.add(saysNumber(n)); if (n > 0) { out.add(termLine('+', n)); out.add(termLine('-', n)) } }
+  for (const r of [1, 0.7, 0.2]) out.add(resultLine(r * 10, 10))
+  return [...out]
 }
